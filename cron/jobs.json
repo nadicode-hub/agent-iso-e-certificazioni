@@ -1,0 +1,141 @@
+{
+  "jobs": [
+    {
+      "id": "1a9e3b50c401",
+      "name": "Non conformità e azioni correttive aperte",
+      "prompt": "Controlla il registro delle Non Conformità (interne, fornitori, clienti) e delle Azioni Correttive aperte in iso/ e nelle fonti collegate. Elenca le NC senza analisi causa radice, le azioni scadute o in scadenza entro 14 giorni e quelle in attesa di verifica di efficacia con evidenza oggettiva. Proponi i solleciti interni da inviare ai responsabili di processo.",
+      "skills": [
+        "gestione-nc-e-capa"
+      ],
+      "skill": "gestione-nc-e-capa",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 1",
+        "display": "0 9 * * 1"
+      },
+      "schedule_display": "0 9 * * 1",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-01T09:00:00.000000+01:00",
+      "next_run_at": "2026-12-07T09:00:00+01:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null
+    },
+    {
+      "id": "2b8f4c61d502",
+      "name": "Scadenze certificati, tarature e verifiche (60 giorni)",
+      "prompt": "Esegui lo script scripts/scadenzario_iso.py sullo scadenzario in iso/scadenzario.csv (dopo aver verificato eventuali nuovi certificati o rapporti di taratura nelle fonti collegate). Segnala tutto ciò che è scaduto, rosso (<= 30 giorni) o giallo (<= 60 giorni): certificati ISO/UNI/SOA/prodotto, visite di sorveglianza, tarature strumenti di misura, verifiche periodiche attrezzature e formazione obbligatoria D.Lgs. 81/08. Indica cosa prenotare subito.",
+      "skills": [
+        "scadenze-certificati-e-tarature"
+      ],
+      "skill": "scadenze-certificati-e-tarature",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 1 * *",
+        "display": "0 9 1 * *"
+      },
+      "schedule_display": "0 9 1 * *",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-01T09:00:00.000000+01:00",
+      "next_run_at": "2027-01-01T09:00:00+01:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null
+    },
+    {
+      "id": "3c7d5e72f603",
+      "name": "Stato preparazione prossimo audit",
+      "prompt": "Verifica la data del prossimo audit interno, di sorveglianza o di rinnovo in iso/mappa.md e controlla lo stato di preparazione: rilievi dell'audit precedente chiusi con evidenza, Riesame della Direzione aggiornato, documenti controllati senza revisioni obsolete in giro, campionamento evidenze per clausola pronto. Se non ci sono audit nei prossimi 60 giorni, fai un breve riepilogo dello stato del sistema in cinque righe.",
+      "skills": [
+        "preparazione-audit",
+        "controllo-documenti-e-riesame"
+      ],
+      "skill": "preparazione-audit",
+      "model": null,
+      "provider": null,
+      "base_url": null,
+      "script": null,
+      "no_agent": false,
+      "monitor_script": null,
+      "monitor_url": null,
+      "monitor_state": null,
+      "context_from": null,
+      "schedule": {
+        "kind": "cron",
+        "expr": "0 9 * * 4",
+        "display": "0 9 * * 4"
+      },
+      "schedule_display": "0 9 * * 4",
+      "repeat": {
+        "times": null,
+        "completed": 0
+      },
+      "enabled": true,
+      "state": "scheduled",
+      "paused_at": null,
+      "paused_reason": null,
+      "created_at": "2026-12-01T09:00:00.000000+01:00",
+      "next_run_at": "2026-12-03T09:00:00+01:00",
+      "last_run_at": null,
+      "last_status": null,
+      "last_error": null,
+      "last_delivery_error": null,
+      "last_delivery_unverified": null,
+      "last_failure": null,
+      "failure_streak": 0,
+      "deliver": "local",
+      "origin": null,
+      "enabled_toolsets": null,
+      "workdir": null
+    }
+  ],
+  "updated_at": "2026-12-01T09:00:00.000000+01:00"
+}

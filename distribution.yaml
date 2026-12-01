@@ -1,0 +1,14 @@
+name: iso-e-certificazioni
+version: "1.0.0"
+description: 'Quality, HSE, information security and certifications manager for an Italian SME: ISO 9001/14001/45001/27001, UNI/PdR 125, SOA, ESG and product certifications, non-conformities and CAPA, audit readiness, document control, management review, and certificate/calibration deadlines.'
+author: nadicode
+license: Proprietary
+distribution_owned:
+- SOUL.md
+- config.yaml
+- cron/jobs.json
+- skills/controllo-documenti-e-riesame
+- skills/gestione-nc-e-capa
+- skills/onboarding-iso-certificazioni
+- skills/preparazione-audit
+- skills/scadenze-certificati-e-tarature
