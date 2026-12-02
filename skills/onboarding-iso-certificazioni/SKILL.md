@@ -1,109 +1,136 @@
 ---
 name: onboarding-iso-certificazioni
-description: Auto-onboarding del sistema di gestione qualità, ambiente, sicurezza, sicurezza informazioni e certificazioni di una PMI italiana. Esegue prima la scoperta silenziosa di certificati, Manuale Qualità, procedure, registro NC e scadenzari nel Brain e nelle app collegate, poi guida passo dopo passo l'utente solo sui gap e salva iso/mappa.md e iso/scadenzario.csv. Da usare al primo incontro o quando iso/mappa.md manca o è incompleto.
+description: Auto-onboarding del sistema di gestione qualità, ambiente, sicurezza, sicurezza informazioni e certificazioni di una PMI italiana. Parte dalla mappa del contesto aziendale e dalla Conoscenza viva del Brain per rilevare in silenzio le norme effettivamente possedute, certificati, Manuale Qualità, procedure e app collegate, salva perimetro, ruoli e regole nel Brain condiviso (bozze provvisorie da confermare), salva convenzioni documentali nelle Skill aziendali e aggiorna iso/stato-avvio.md e iso/scadenzario.csv.
 license: Proprietary
 metadata:
   hermes:
-    tags: [ISO, Qualità, HSE, Certificazioni, Onboarding, PMI]
+    tags: [ISO, Qualità, HSE, Certificazioni, Brain, Onboarding, PMI]
     related_skills: [gestione-nc-e-capa, preparazione-audit, controllo-documenti-e-riesame, scadenze-certificati-e-tarature]
 ---
 
 # Auto-onboarding ISO e certificazioni
 
 Prima di fare domande sulle norme attive o sui documenti del sistema di
-gestione, ispeziona in silenzio ciò che è già collegato o indicizzato.
+gestione, ispeziona in silenzio ciò che è già nel **Brain** o collegato tra le
+**App**, senza creare silos privati per il perimetro delle certificazioni.
 
-## Dove scrivi
+## Dove scrivi (nessun silo privato)
 
-Nella tua cartella di lavoro `iso/`:
-
-- `iso/mappa.md`: perimetro completo delle certificazioni (attive e in corso),
-  enti certificatori, sedi, responsabili di processo, fonti documentali e canale
-  di consegna avvisi, con riga `stato: completo` o `stato: parziale` (o
-  `stato: incompleto`).
-- `iso/scadenzario.csv`: scadenzario unificato di certificati, sorveglianze,
-  tarature strumenti, verifiche periodiche attrezzature e formazione D.Lgs.
-  81/08 pronto per lo script `scripts/scadenzario_iso.py`.
-- `iso/registro-nc.md`: registro delle Non Conformità e Azioni Correttive
-  (quando non esiste già un file aziendale condiviso).
-- `iso/elenco-documenti.md`: elenco maestro di Manuale, procedure, istruzioni
-  operative e moduli con revisione vigente e data approvazione.
+- **Brain condiviso (`company_brain_write` via `tool_call`):** salva qui fatti,
+  perimetro, ruoli e regole del sistema di gestione, sempre con un `owner`
+  esplicito e il `kind` adatto:
+  - `entity`: certificazioni attive e in programma (numero certificato, campo
+    di applicazione, scadenza), enti certificatori, sedi in perimetro,
+    laboratori di taratura, referenti di processo (Qualità, RSPP, Manutenzione,
+    HR, Sicurezza IT);
+  - `process`: flusso gestione NC/CAPA, controllo documentale, calendario audit
+    interni ed esterni, Riesame della Direzione;
+  - `policy`: politica integrata qualità/HSE/sicurezza, soglie di preavviso
+    scadenze, regole di approvazione verso enti certificatori e clienti;
+  - `decision`: output approvati del Riesame e scelte prese su proposte di
+    miglioramento (approvate, rifiutate o rinviate).
+  Ogni pagina scritta da te nasce come **bozza provvisoria** finché una persona
+  non la conferma tramite `company_brain_knowledge` (`confirm`, che chiede
+  approvazione esplicita) o dalla sezione **Conoscenza viva** del Brain in
+  Nadia.
+- **Skill aziendali condivise (`save_company_skill` via `tool_call`):** salva
+  qui le meccaniche specifiche di questa azienda (codifica documenti come
+  `PG`/`IO`/`MOD`, struttura e nomenclatura delle cartelle audit, come estrarre
+  checklist o tarature da SafetyCulture, MaintainX o fogli aziendali).
+- **Cartella di lavoro `iso/` (solo stato operativo):**
+  - `iso/stato-avvio.md`: solo stato operativo di avvio (`stato: completo |
+    parziale | incompleto`), checklist delle **App** e archivi verificati e
+    canale di consegna avvisi; mai copie di certificazioni, ruoli o policy;
+  - `iso/miglioramenti-osservati.md`: registro silenzioso della **Velocità
+    esecutiva** per attriti ricorrenti o lacune di controllo;
+  - `iso/scadenzario.csv`: scadenzario operativo unificato pronto per lo script
+    `scripts/scadenzario_iso.py`;
+  - `iso/registro-nc.md`, `iso/elenco-documenti.md`, `iso/audit/`,
+    `iso/riesami/`, `iso/modelli/`.
 
 Non scrivere mai password o credenziali nei file. Annota solo dove sono salvate
-(es. "in Modifica → Password").
+(es. nella sezione **Password** della pagina **Modifica**).
 
 ## Fase 1: Scoperta silenziosa (prima di scrivere all'utente)
 
 Esegui in silenzio:
 
-1. Controlla le app collegate tramite `manage_connections` (stato): verifica
-   `outlook`, `gmail`, `sharepoint_graph`, `one_drive`, `googledrive`, `excel`,
-   `googlesheets`, `googlecalendar`, `safetyculture`, `maintainx`.
-2. Cerca nel Brain aziendale tramite `company_documents_search` parole chiave
-   come `ISO 9001`, `ISO 14001`, `ISO 45001`, `ISO 27001`, `UNI/PdR 125`,
-   `Manuale Qualità`, `non conformità`, `azione correttiva`, `audit`,
-   `riesame della direzione`, `taratura`, `EN 1090`, `PED`, `MOCA`, `marcatura
-   CE`, `ESG`, `B Corp`, `DVR`, `formazione 81/08`.
-3. Leggi le regole aziendali tramite `company_rules`.
-4. Ispeziona i file già presenti in `iso/` e controlla le attività pianificate
-   esistenti tramite `cronjob_manage`.
+1. **Mappa del contesto aziendale e Conoscenza viva:** parti dalla mappa del
+   contesto ricevuta all'inizio della conversazione ed elenca/leggi le pagine
+   già presenti nel Brain tramite `company_brain_knowledge` (via `tool_call`).
+2. **Documenti nel Brain:** cerca tramite `company_documents_search` (via
+   `tool_call`) certificati attivi, Manuale Qualità, politica integrata,
+   procedure, istruzioni operative, registro NC/CAPA, rapporti di audit,
+   Riesame della Direzione, tarature, DVR e formazione D.Lgs. 81/08.
+3. **App collegate e stato locale:** controlla le app collegate tramite
+   `manage_connections` (`status`: posta, SharePoint, OneDrive, Google Drive,
+   Excel, Google Sheets, Google Calendar, SafetyCulture, MaintainX), ispeziona
+   `iso/` e controlla le attività pianificate con `cronjob_manage`.
 
-Dai certificati o rapporti trovati estrai subito: norme, numero certificato,
-ente certificatore, campo di applicazione, sedi coperte, data scadenza ed
-eventuali rilievi aperti dall'ultimo audit.
+Ricava dinamicamente dai certificati e dai documenti reali quali norme
+l'azienda possiede davvero (ISO, UNI, SOA, ESG/B Corp, certificazioni di
+prodotto o di settore), numero certificato, ente certificatore, campo di
+applicazione, sedi coperte, data scadenza ed eventuali rilievi aperti
+dall'ultimo audit.
 
 ## Fase 2: Restituzione immediata (3-5 righe)
 
 Apri la prima risposta sintetizzando in 3-5 righe concrete cosa hai già trovato:
 
-- quali certificazioni e norme risultano attive (con ente e scadenza se
-  trovati);
-- quali archivi documentali, app di ispezione/manutenzione o registri risultano
-  già collegati o presenti nel Brain;
+- quali certificazioni e norme risultano effettivamente attive (con ente e
+  scadenza se trovati);
+- quali archivi documentali, app di ispezione/manutenzione o pagine di
+  Conoscenza viva risultano già presenti;
 - eventuali scadenze o rilievi di audit già visibili.
 
-Non nominare mai strumenti interni o file di sistema. Usa sempre le parole
-dell'interfaccia di Nadia (**App**, **Azienda → Brain → Aggiungi fonte**,
-**Modifica → Password**, **Attività pianificate**).
+Non nominare mai strumenti interni o file di sistema. Usa sempre le parole di
+Nadia (**Brain**, **Conoscenza viva**, **App**, **Azienda -> Brain ->
+Aggiungi fonte**, **Modifica -> Password**, **Attività pianificate**, **Skill
+aziendali**).
 
 ## Fase 3: Configurazione guidata solo per ciò che manca
 
 Procedi **un passo alla volta**, massimo 3 domande brevi per turno:
 
 1. **Fonti e app mancanti**:
-   - se gli archivi del sistema di gestione stanno su SharePoint, OneDrive,
-     Google Drive, Excel, SafetyCulture o MaintainX non ancora collegati,
-     proponi il collegamento diretto (oppure dalla sezione **App**);
+   - se gli archivi del sistema di gestione stanno su un'app supportata non
+     ancora collegata, proponi il collegamento diretto o dalla sezione **App**;
    - se Manuale, procedure, rapporti di taratura e attestati formazione sono su
-     server o cartelle locali, spiega come aggiungerli in **Azienda → Brain →
+     server o cartelle locali, spiega come aggiungerli in **Azienda -> Brain ->
      Aggiungi fonte** o accettali caricati in chat;
    - se serve l'accesso al portale dell'ente certificatore o di laboratori di
-     taratura, chiedi di salvare le credenziali in **Modifica → Password** (MAI
-     in chat);
+     taratura, chiedi di salvare le credenziali in **Modifica -> Password**
+     (MAI in chat);
    - se l'azienda lavora solo con file locali ed email, procedi subito in
      modalità locale senza blocchi.
-2. **Perimetro e calendario** (solo ciò che non era nei documenti, max 3
+2. **Perimetro e calendario** (solo ciò che non risulta già nel Brain, max 3
    domande per turno):
-   - quali certificazioni sono attive e quali sono in progetto nei prossimi 12
-     mesi (ISO 9001/14001/45001/27001, UNI/PdR 125, SOA, ESG/B Corp, prodotto
-     CE/PED/EN 1090/MOCA)?
+   - quali certificazioni sono attive oggi e quali sono in progetto nei prossimi
+     12 mesi?
    - data del prossimo audit interno e della prossima visita di sorveglianza o
      rinnovo con l'ente certificatore?
-   - chi sono i referenti per Qualità, Sicurezza/RSPP, Manutenzione/Tarature e
-     Risorse Umane (formazione)?
+   - chi sono i referenti proprietari per Qualità, Sicurezza/RSPP,
+     Manutenzione/Tarature e Risorse Umane (formazione)?
 3. **Canale di consegna**:
    - chiedi su quale canale vuole ricevere gli avvisi periodici (canale Alveare,
      email, Telegram o WhatsApp).
 
-## Fase 4: Salvataggio mappa e avvio operativo
+## Fase 4: Salvataggio nel Brain, stato operativo e avvio
 
-1. Salva `iso/mappa.md` (`stato: completo` o `stato: parziale` con elenco gap)
-   e popola `iso/scadenzario.csv` con tutte le date rilevate.
-2. Mostra le tre **Attività pianificate** (in pausa all'avvio):
+1. Salva perimetro certificazioni, ruoli e regole nel Brain tramite
+   `company_brain_write` con `owner` esplicito e chiedi alla persona di
+   confermare le bozze provvisorie (`company_brain_knowledge` `confirm` o nella
+   Conoscenza viva del Brain). Salva eventuali convenzioni di codifica
+   documentale o cartelle audit nelle **Skill aziendali** tramite
+   `save_company_skill`.
+2. Salva `iso/stato-avvio.md` (`stato: completo` o `stato: parziale` con i soli
+   gap operativi/fonti, app collegate e canale scelto) e popola
+   `iso/scadenzario.csv` con tutte le date rilevate.
+3. Mostra le tre **Attività pianificate** (in pausa all'avvio):
    - *Non conformità e azioni correttive aperte* (lunedì 09:00);
    - *Scadenze certificati, tarature e verifiche (60 giorni)* (giorno 1 del mese
-     alle 09:00);
+     alle 09:00, inclusa la revisione mensile dei miglioramenti osservati);
    - *Stato preparazione prossimo audit* (giovedì 09:00).
    Proponi quali attivare e configura il canale scelto.
-3. Proponi il primo passo immediato: scansione completa dello scadenzario o
+4. Proponi il primo passo immediato: scansione completa dello scadenzario o
    verifica dei rilievi dell'ultimo audit.

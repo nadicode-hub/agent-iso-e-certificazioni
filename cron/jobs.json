@@ -3,7 +3,7 @@
     {
       "id": "1a9e3b50c401",
       "name": "Non conformità e azioni correttive aperte",
-      "prompt": "Controlla il registro delle Non Conformità (interne, fornitori, clienti) e delle Azioni Correttive aperte in iso/ e nelle fonti collegate. Elenca le NC senza analisi causa radice, le azioni scadute o in scadenza entro 14 giorni e quelle in attesa di verifica di efficacia con evidenza oggettiva. Proponi i solleciti interni da inviare ai responsabili di processo.",
+      "prompt": "Parti dalla mappa del contesto aziendale e dalla Conoscenza viva del Brain per recuperare norme attive e responsabili di processo. Controlla il registro delle Non Conformità (interne, fornitori, clienti) e delle Azioni Correttive aperte in iso/ e nelle fonti collegate. Elenca le NC senza analisi causa radice, le azioni scadute o in scadenza entro 14 giorni e quelle in attesa di verifica di efficacia con evidenza oggettiva. Annota in silenzio eventuali attriti ricorrenti in iso/miglioramenti-osservati.md. Proponi i solleciti interni da inviare ai responsabili di processo.",
       "skills": [
         "gestione-nc-e-capa"
       ],
@@ -48,9 +48,10 @@
     {
       "id": "2b8f4c61d502",
       "name": "Scadenze certificati, tarature e verifiche (60 giorni)",
-      "prompt": "Esegui lo script scripts/scadenzario_iso.py sullo scadenzario in iso/scadenzario.csv (dopo aver verificato eventuali nuovi certificati o rapporti di taratura nelle fonti collegate). Segnala tutto ciò che è scaduto, rosso (<= 30 giorni) o giallo (<= 60 giorni): certificati ISO/UNI/SOA/prodotto, visite di sorveglianza, tarature strumenti di misura, verifiche periodiche attrezzature e formazione obbligatoria D.Lgs. 81/08. Indica cosa prenotare subito.",
+      "prompt": "Parti dalla mappa del contesto aziendale e dalla Conoscenza viva del Brain per verificare il perimetro delle certificazioni attive e le soglie di preavviso. Esegui lo script scripts/scadenzario_iso.py sullo scadenzario in iso/scadenzario.csv (dopo aver verificato eventuali nuovi certificati o rapporti di taratura nelle fonti collegate). Segnala tutto ciò che è scaduto, rosso (<= 30 giorni) o giallo (<= 60 giorni): certificati in perimetro, visite di sorveglianza, tarature strumenti di misura, verifiche periodiche attrezzature e formazione obbligatoria D.Lgs. 81/08, indicando cosa prenotare subito. In chiusura, rivedi iso/miglioramenti-osservati.md: se ci sono 1-3 proposte concrete supportate da almeno 2 episodi reali datati, presentale al responsabile di processo per approvazione o rinvio da registrare nel Brain.",
       "skills": [
-        "scadenze-certificati-e-tarature"
+        "scadenze-certificati-e-tarature",
+        "controllo-documenti-e-riesame"
       ],
       "skill": "scadenze-certificati-e-tarature",
       "model": null,
@@ -93,7 +94,7 @@
     {
       "id": "3c7d5e72f603",
       "name": "Stato preparazione prossimo audit",
-      "prompt": "Verifica la data del prossimo audit interno, di sorveglianza o di rinnovo in iso/mappa.md e controlla lo stato di preparazione: rilievi dell'audit precedente chiusi con evidenza, Riesame della Direzione aggiornato, documenti controllati senza revisioni obsolete in giro, campionamento evidenze per clausola pronto. Se non ci sono audit nei prossimi 60 giorni, fai un breve riepilogo dello stato del sistema in cinque righe.",
+      "prompt": "Parti dalla mappa del contesto aziendale e dalla Conoscenza viva del Brain per verificare le norme attive e la data del prossimo audit interno, di sorveglianza o di rinnovo. Controlla lo stato di preparazione: rilievi dell'audit precedente chiusi con evidenza, Riesame della Direzione aggiornato, documenti controllati senza revisioni obsolete in giro, campionamento evidenze per clausola pronto. Se non ci sono audit nei prossimi 60 giorni, fai un breve riepilogo dello stato del sistema in cinque righe.",
       "skills": [
         "preparazione-audit",
         "controllo-documenti-e-riesame"
@@ -137,5 +138,5 @@
       "workdir": null
     }
   ],
-  "updated_at": "2026-12-01T09:00:00.000000+01:00"
+  "updated_at": "2026-12-02T09:00:00.000000+01:00"
 }

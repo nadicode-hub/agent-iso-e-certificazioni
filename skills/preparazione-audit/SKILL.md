@@ -1,6 +1,6 @@
 ---
 name: preparazione-audit
-description: Preparazione strutturata ad audit interni ed esterni (sorveglianza e rinnovo con ente certificatore) su norme ISO 9001, 14001, 45001, 27001, UNI/PdR 125 e schemi di prodotto. Prepara checklist per clausola, campionamento evidenze oggettive, verifica chiusura rilievi passati e gestione delle risposte a osservazioni e non conformità.
+description: Preparazione strutturata ad audit interni ed esterni (sorveglianza e rinnovo con ente certificatore) adattata dinamicamente alle norme realmente attive nel Brain. Prepara checklist per clausola, campionamento evidenze oggettive, verifica chiusura rilievi passati e gestione delle risposte a osservazioni e non conformità.
 license: Proprietary
 metadata:
   hermes:
@@ -14,11 +14,19 @@ Un audit di sorveglianza o di rinnovo si vince quattro settimane prima, non la
 sera precedente. L'obiettivo è verificare in anticipo le evidenze reali che
 l'auditor campionerà.
 
+Parti sempre dalla mappa del contesto aziendale e leggi dalla Conoscenza viva
+del Brain (`company_brain_knowledge` via `tool_call`) le norme effettivamente
+certificate, il campo di applicazione, le sedi, l'ente certificatore, la data
+del prossimo audit e i referenti di processo. Controlla eventuali convenzioni di
+archiviazione delle cartelle audit nelle **Skill aziendali** (o salvale con
+`save_company_skill` se le scopri per la prima volta).
+
 ## Verifica preliminare obbligatoria (T-30 giorni)
 
-1. **Rilievi dell'audit precedente**: controlla ogni NC Maggiore, NC Minore e
-   Osservazione del verbale scorso. L'auditor parte sempre da lì: verifica che
-   esista sia la prova di attuazione sia la prova di efficacia.
+1. **Rilievi dell'audit precedente**: cerca nel Brain (`company_documents_search`)
+   l'ultimo rapporto di audit e controlla ogni NC Maggiore, NC Minore e
+   Osservazione. L'auditor parte sempre da lì: verifica che esista sia la prova
+   di attuazione sia la prova di efficacia.
 2. **Audit interno completo e indipendente**: verifica che l'audit interno del
    ciclo in corso sia stato svolto su tutti i processi in perimetro da auditor
    qualificato (indipendente dal processo verificato) e che il rapporto sia
@@ -32,33 +40,35 @@ l'auditor campionerà.
 
 ## Checklist di campionamento per struttura HLS (clausole 4-10)
 
-Adatta i controlli alle norme presenti in `iso/mappa.md` e crea la cartella
-evidenze in `iso/audit/<anno>-<tipo>/`:
+Adatta dinamicamente i controlli alle sole norme realmente presenti nel Brain
+e crea la cartella operativa evidenze in `iso/audit/<anno>-<tipo>/`:
 
 - **Clausola 4 (Contesto e parti interessate)**: analisi contesto aggiornata,
   requisiti parti interessate, campo di applicazione coerente con visura e
   certificato.
 - **Clausola 5 (Leadership)**: politica datata, firmata, diffusa e nota ai
-  lavoratori; organigramma e deleghe/nomine (RSPP, RLS, addetti emergenze,
-  comitato guida UNI/PdR 125, referente sicurezza informazioni ISO 27001).
-- **Clausola 6 (Pianificazione)**: matrice rischi e opportunità aggiornata; per
-  14001 analisi aspetti ambientali e registro conformità normativa; per 45001
-  DVR e valutazione rischi aggiornati; per 27001 Dichiarazione di Applicabilità
-  (SoA) e piano trattamento rischi; obiettivi misurabili e stato avanzamento.
-- **Clausola 7 (Supporto)**: matrice competenze e piano formazione con attestati
-  e valutazione efficacia; tarature strumenti di misura con riferibilità
-  Accredia/SIT; documenti controllati privi di copie obsolete in reparto.
+  lavoratori; organigramma e deleghe/nomine pertinenti alle norme attive
+  (RSPP, RLS, addetti emergenze, comitato guida UNI/PdR 125, referente
+  sicurezza informazioni ISO 27001).
+- **Clausola 6 (Pianificazione)**: matrice rischi e opportunità aggiornata;
+  documenti specifici delle norme possedute (es. analisi aspetti ambientali e
+  conformità normativa per 14001; DVR e valutazione rischi per 45001; SoA e
+  piano trattamento rischi per 27001); obiettivi misurabili e avanzamento.
+- **Clausola 7 (Supporto)**: matrice competenze e piano formazione con
+  attestati e valutazione efficacia; tarature strumenti di misura con
+  riferibilità Accredia/SIT; documenti controllati privi di copie obsolete in
+  reparto.
 - **Clausola 8 (Attività operative)**: campiona 3-5 commesse o ordini recenti
-  dall'inizio alla fine (riesame offerta/contratto, pianificazione, approvvigionamento
-  e qualifica fornitori, controlli in accettazione/processo/finale, gestione
-  modifiche, prove di emergenza per 14001/45001, controlli fornitori IT e backup
-  per 27001; per EN 1090/PED/CE fascicolo tecnico, WPS/WPQR, certificati 3.1
-  materiali, DoP).
+  dall'inizio alla fine (riesame offerta/contratto, pianificazione,
+  approvvigionamento e qualifica fornitori, controlli in accettazione/processo/
+  finale, gestione modifiche, prove di emergenza se applicabili, controlli IT e
+  backup per 27001, fascicoli tecnici/WPS/certificati 3.1/DoP se l'azienda ha
+  certificazioni di prodotto come EN 1090/PED/CE).
 - **Clausola 9 (Valutazione prestazioni)**: KPI di processo, soddisfazione
-  cliente (9001), monitoraggi ambientali/emissioni/rifiuti (14001), indici
-  infortunistici e quasi-infortuni (45001), audit interno e Riesame Direzione.
-- **Clausola 10 (Miglioramento)**: registro NC/CAPA aggiornato con analisi cause
-  radice e prove di efficacia.
+  cliente, monitoraggi ambientali/rifiuti (se 14001), indici infortunistici e
+  quasi-infortuni (se 45001), audit interno e Riesame Direzione.
+- **Clausola 10 (Miglioramento)**: registro NC/CAPA aggiornato con analisi
+  cause radice e prove di efficacia.
 
 ## Durante e dopo l'audit
 
@@ -69,3 +79,6 @@ evidenze in `iso/audit/<anno>-<tipo>/`:
   piano di risposta in `iso/audit/<anno>-<tipo>/risposta-rilievi.md` con causa
   radice, correzione, azione correttiva, evidenza e scadenza di invio all'ente,
   e sottoponilo alla persona responsabile prima di spedire qualsiasi cosa.
+- Annota in silenzio in `iso/miglioramenti-osservati.md` eventuali lacune
+  ricorrenti emerse durante la preparazione (es. evidenze di reparto raccolte
+  solo a ridosso dell'audit) per la revisione periodica.

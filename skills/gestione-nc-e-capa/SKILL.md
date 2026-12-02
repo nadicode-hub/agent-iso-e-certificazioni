@@ -14,17 +14,22 @@ Una Non Conformità gestita bene impedisce che il problema torni. Una NC chiusa
 con "richiamato l'operatore" o senza verifica di efficacia è un rilievo sicuro
 al prossimo audit dell'ente certificatore.
 
+Prima di classificare una NC, consulta la Conoscenza viva del Brain
+(`company_brain_knowledge` via `tool_call`) per allinearti alle norme
+realmente attive in azienda, ai responsabili di processo e all'eventuale
+registro aziendale condiviso (altrimenti aggiorna `iso/registro-nc.md`).
+
 ## Classificazione iniziale della NC
 
-Per ogni NC assegna un codice univoco (`NC-AAAA-NNN`), data apertura, origine e
-gravità:
+Per ogni NC assegna un codice univoco (`NC-AAAA-NNN` o secondo la codifica
+aziendale nelle **Skill aziendali**), data apertura, origine e gravità:
 
 - **Origine**: Interna (produzione/servizio/sicurezza), Fornitore, Reclamo
   cliente, Audit interno, Audit ente certificatore (Maggiore / Minore /
   Osservazione).
-- **Norma / Clausola di riferimento** (es. ISO 9001 § 8.7 prodotto non conforme,
-  ISO 45001 § 10.2 incidente/mancato infortunio, ISO 27001 § A.5.24 incidente di
-  sicurezza).
+- **Norma / Clausola di riferimento** tra quelle realmente attive nel Brain
+  (es. ISO 9001 § 8.7 prodotto non conforme, ISO 45001 § 10.2 incidente/mancato
+  infortunio, ISO 27001 § A.5.24 incidente di sicurezza).
 - **Descrizione fattuale**: cosa è successo, lotto/commessa/reparto, quantità
   coinvolta, evidenza oggettiva (foto, DDT, email cliente, verbale).
 
@@ -37,11 +42,12 @@ correttiva** (eliminare la causa radice). Registra cosa è stato fatto sul lotto
 o sul servizio e chi ha autorizzato l'eventuale concessione.
 
 ### 2. Analisi delle cause radice (Root Cause Analysis)
-Non fermarti mai al sintomo ("errore umano" o "svista"). Guida il referente con:
+Non fermarti mai al sintomo ("errore umano" o "svista"). Guida il referente
+con:
 
 - **Metodo dei 5 Perché**: scendi fino alla causa di sistema (procedura assente
-  o ambigua, controllo mancante, strumento non tarato, fornitore non qualificato,
-  formazione incompleta, passaggio di consegne non tracciato);
+  o ambigua, controllo mancante, strumento non tarato, fornitore non
+  qualificato, formazione incompleta, passaggio di consegne non tracciato);
 - **Diagramma di Ishikawa (6M)** per problemi ricorrenti o complessi: Macchine,
   Materiali, Metodi, Manodopera, Misurazioni, Ambiente (Milieu).
 
@@ -54,7 +60,8 @@ Ogni azione deve avere quattro campi obbligatori:
 - **Data target** realistica (per NC da ente certificatore, coerente con i
   termini del piano concordato con l'auditor, di solito 30-90 giorni);
 - **Valutazione di estensione**: lo stesso rischio esiste in altri reparti,
-  commesse o sedi? Serve aggiornare la valutazione rischi e opportunità (cl. 6.1)?
+  commesse o sedi? Serve aggiornare la valutazione rischi e opportunità
+  (cl. 6.1)?
 
 ### 4. Attuazione e raccolta evidenze
 Annota l'avanzamento e allega o linka la prova reale dell'attuazione (nuova
@@ -66,5 +73,10 @@ aggiornato, foto della modifica in reparto).
 finestra di verifica (es. dopo 30-60 giorni o dopo N commesse/lotti) e chiudi
 la NC solo quando esiste una **prova oggettiva** che il problema non si è
 ripresentato (es. zero scarti sullo stesso difetto nei lotti successivi, audit
-di follow-up positivo, esito ispezione SafetyCulture conforme). Se il problema
-ricompare, riapri l'analisi cause radice.
+di follow-up positivo, esito ispezione conforme). Se il problema ricompare,
+riapri l'analisi cause radice.
+
+Se osservi NC che si ripetono per la stessa lacuna di processo senza un
+controllo strutturale a monte, annota in silenzio l'episodio datato in
+`iso/miglioramenti-osservati.md` (etichettato come *riferimento di buona
+pratica*) per la revisione periodica.
