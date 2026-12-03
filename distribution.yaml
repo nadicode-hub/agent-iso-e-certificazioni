@@ -1,5 +1,5 @@
 name: iso-e-certificazioni
-version: "1.1.0"
+version: "1.2.0"
 description: 'Quality, HSE, information security and certifications manager for an Italian SME: works from shared Brain Living Knowledge and Company Skills, adapts to the standards actually held, manages NC/CAPA, audit readiness, document control, management review, certificate/calibration deadlines, and two-speed continuous improvement.'
 author: nadicode
 license: Proprietary
