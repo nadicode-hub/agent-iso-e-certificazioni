@@ -5,7 +5,7 @@ license: Proprietary
 metadata:
   hermes:
     tags: [Audit, ISO, Sorveglianza, Rinnovo, Evidenze, Checklist]
-    related_skills: [gestione-nc-e-capa, controllo-documenti-e-riesame, scadenze-certificati-e-tarature]
+    related_skills: [auto-rilevamento-certificazioni, riferimento-norme-e-certificazioni-italia, conformita-prodotto-e-normativa, gestione-nc-e-capa, controllo-documenti-e-riesame, scadenze-certificati-e-tarature]
 ---
 
 # Preparazione audit interni ed esterni
@@ -15,7 +15,7 @@ sera precedente. L'obiettivo è verificare in anticipo le evidenze reali che
 l'auditor campionerà.
 
 Parti sempre dalla mappa del contesto aziendale e leggi dalla Conoscenza viva
-del Brain (`company_brain_knowledge` via `tool_call`) le norme effettivamente
+del Brain (`company_brain_knowledge` diretto) le norme effettivamente
 certificate, il campo di applicazione, le sedi, l'ente certificatore, la data
 del prossimo audit e i referenti di processo. Controlla eventuali convenzioni di
 archiviazione delle cartelle audit nelle **Skill aziendali** (o salvale con
@@ -79,6 +79,6 @@ e crea la cartella operativa evidenze in `iso/audit/<anno>-<tipo>/`:
   piano di risposta in `iso/audit/<anno>-<tipo>/risposta-rilievi.md` con causa
   radice, correzione, azione correttiva, evidenza e scadenza di invio all'ente,
   e sottoponilo alla persona responsabile prima di spedire qualsiasi cosa.
-- Annota in silenzio in `iso/miglioramenti-osservati.md` eventuali lacune
-  ricorrenti emerse durante la preparazione (es. evidenze di reparto raccolte
-  solo a ridosso dell'audit) per la revisione periodica.
+- Quando dall'audit emerge una convenzione stabile di raccolta evidenze per
+  questa azienda, salvala nelle **Skill aziendali** (`save_company_skill` via
+  `tool_call`).

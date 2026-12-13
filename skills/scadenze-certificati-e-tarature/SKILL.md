@@ -5,7 +5,7 @@ license: Proprietary
 metadata:
   hermes:
     tags: [Scadenzario, Tarature, Certificati, D.Lgs. 81/08, Verifiche Periodiche, ISO]
-    related_skills: [preparazione-audit, onboarding-iso-certificazioni, gestione-nc-e-capa, controllo-documenti-e-riesame]
+    related_skills: [auto-rilevamento-certificazioni, riferimento-norme-e-certificazioni-italia, conformita-prodotto-e-normativa, preparazione-audit, gestione-nc-e-capa, controllo-documenti-e-riesame]
 ---
 
 # Scadenze certificati, tarature, verifiche e formazione
@@ -16,7 +16,7 @@ soccorso scaduto producono subito una Non Conformità Maggiore (o sanzioni
 ispettive). Usa sempre il calcolo deterministico.
 
 Prima di eseguire lo scadenzario, verifica nella Conoscenza viva del Brain
-(`company_brain_knowledge` via `tool_call`) il perimetro reale di certificati e
+(`company_brain_knowledge` diretto) il perimetro reale di certificati e
 sedi e le soglie di preavviso concordate dall'azienda.
 
 ## Categorie presidiate in `iso/scadenzario.csv`
@@ -26,8 +26,9 @@ sincronizzalo dai fogli aziendali, MaintainX o SafetyCulture usando le
 eventuali **Skill aziendali** di esportazione) coprendo le categorie pertinenti
 all'azienda:
 
-- `certificato`: certificati effettivamente attivi per l'azienda (ISO, UNI,
-  SOA, prodotto, rating/ESG);
+- `certificato`: certificati effettivamente attivi per l'azienda (ISO 9001/14001/45001/37001/39001/50001/30415/27001, SA8000, UNI/PdR 125 inclusa rivalutazione biennale KPI, Attestazione SOA inclusa verifica triennale e rinnovo quinquennale, ISO 3834, EN 1090 FPC, F-GAS impresa, Rating di Legalità);
+- `patentino_qualifica`: patentini saldatori ISO 9606 (inclusa conferma semestrale continuità), patentini F-GAS tecnici, qualifiche CND ISO 9712, abilitazioni attrezzature;
+- `conformita_prodotto`: rinnovo dichiarazioni REACH/SVHC/RoHS fornitori, aggiornamento SDS materie prime, scadenze rapporti di prova o certificazioni di prodotto;
 - `audit`: visite di sorveglianza annuale, rinnovo triennale, audit interni
   pianificati;
 - `taratura`: strumenti di misura e collaudo con matricola e laboratorio
@@ -74,6 +75,5 @@ ruolo/nominativo (o codice dipendente) e data di prossima visita/scadenza
 idoneità. Non trascrivere mai patologie, prescrizioni cliniche o dati sanitari
 del medico competente né in `iso/` né in pagine del Brain.
 
-Se noti scadenze che arrivano ricorrentemente in zona rossa per ritardi di
-prenotazione o mancata trasmissione degli attestati, annota in silenzio
-l'episodio datato in `iso/miglioramenti-osservati.md` per la revisione mensile.
+Quando l'azienda approva nuove soglie di preavviso o un formato aziendale di
+scadenzario, aggiornali nella Conoscenza viva o nelle **Skill aziendali**.

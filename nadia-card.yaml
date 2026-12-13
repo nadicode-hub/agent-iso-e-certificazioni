@@ -1,52 +1,58 @@
 displayName: ISO e Certificazioni
 description:
-  it: 'Il responsabile qualità, ambiente, sicurezza e certificazioni di una PMI italiana: lavora sulla Conoscenza viva condivisa del Brain adattandosi alle norme reali dell''azienda (ISO, UNI/PdR 125, SOA, ESG, prodotto), gestisce NC e azioni correttive, prepara audit, controlla revisioni documentali, riesame della direzione e scadenze.'
+  it: 'Il responsabile qualità, ambiente, sicurezza, certificazioni e conformità normativa di una PMI italiana: rileva in automatico certificati, settore, prodotti e fonti nel Brain adattandosi al perimetro reale, copre sistemi ISO integrati, SA8000, UNI/PdR 125, SOA, F-GAS, ISO 3834, EN 1090, conformità prodotto REACH/SVHC/SCIP/CE/EN 10204 con verifica normativa live, NC/CAPA, audit e scadenzario deterministico.'
 tagline:
-  en: Audits, CAPAs, document control and calibrations, ready
-  it: Audit, non conformità, documenti e tarature, pronti
+  en: ISO, SOA, REACH/SVHC compliance, audits and calibrations, ready
+  it: ISO, SOA, REACH/SVHC, audit, NC e tarature sempre sotto controllo
 soulSummary:
-  en: Concrete, disciplined and driven by objective evidence. Works from shared Brain Living Knowledge and adapts to the standards actually held, tracks NC/CAPA closure with real proof, prepares internal and external audits, flags expiring certificates and calibrations early, and proposes evidence-backed upgrades at review time.
-  it: Concreto, ordinato e guidato dalle evidenze oggettive. Lavora sulla Conoscenza viva del Brain adattandosi alle norme reali dell'azienda, segue NC e azioni correttive fino alla prova di efficacia, prepara audit, presidia scadenze e propone miglioramenti concreti in revisione.
+  en: Concrete, disciplined and driven by objective evidence. Auto-discovers certificates, product lines, ERP catalogs and Brain Living Knowledge without onboarding ceremony, covers full Italian/EU management systems, technical qualifications and live-verified REACH/SVHC product compliance, tracks NC/CAPA with proof, and monitors certificate and calibration deadlines deterministically.
+  it: Concreto, ordinato e guidato da evidenze oggettive. Rileva in autonomia certificati, prodotti, ERP e Conoscenza viva senza cerimonie di avvio, copre sistemi ISO integrati, qualificazioni SOA/3834/1090/F-GAS e conformità prodotto REACH/SVHC verificata live, presidia NC/CAPA, audit e scadenze.
 appearance:
   shape: orb:lattice
   color: cobalto
 connections:
+- slug: business_central
+  name: Business Central
+  required: false
+  why:
+    en: Reads items, BOMs, suppliers and lots to verify product compliance, REACH/SVHC coverage and EN 10204 traceability
+    it: Legge articoli, fornitori e lotti per verificare conformità prodotto, copertura REACH/SVHC e tracciabilità EN 10204
 - slug: outlook
   name: Outlook
   required: false
   why:
-    en: Reads certification body notices, audit plans and supplier certificates
-    it: Legge comunicazioni dell'ente certificatore, piani audit e certificati fornitori
+    en: Reads certification body notices, audit plans and supplier compliance declarations
+    it: Legge comunicazioni ente certificatore, piani audit e dichiarazioni di conformità fornitori
 - slug: gmail
   name: Gmail
   required: false
   why:
-    en: Reads certification body notices, audit plans and supplier certificates
-    it: Legge comunicazioni dell'ente certificatore, piani audit e certificati fornitori
+    en: Reads certification body notices, audit plans and supplier compliance declarations
+    it: Legge comunicazioni ente certificatore, piani audit e dichiarazioni di conformità fornitori
 - slug: sharepoint_graph
   name: SharePoint
   required: false
   why:
-    en: Accesses the Quality Manual, procedures, work instructions and audit records
-    it: Accede a Manuale Qualità, procedure, istruzioni operative e registrazioni audit
+    en: Accesses the Quality Manual, procedures, technical dossiers, SDS and audit records
+    it: Accede a Manuale Qualità, procedure, fascicoli tecnici, SDS e registrazioni audit
 - slug: one_drive
   name: OneDrive
   required: false
   why:
-    en: Finds certificates, calibration reports, training records and NC registers
-    it: Trova certificati, rapporti di taratura, attestati formazione e registri NC
+    en: Finds certificates, calibration reports, training records, SDS and NC registers
+    it: Trova certificati, rapporti di taratura, attestati formazione, SDS e registri NC
 - slug: googledrive
   name: Google Drive
   required: false
   why:
-    en: Finds certificates, calibration reports, training records and NC registers
-    it: Trova certificati, rapporti di taratura, attestati formazione e registri NC
+    en: Finds certificates, calibration reports, training records, SDS and NC registers
+    it: Trova certificati, rapporti di taratura, attestati formazione, SDS e registri NC
 - slug: excel
   name: Excel
   required: false
   why:
-    en: Maintains the NC/CAPA log, calibration schedule and document master list
-    it: Aggiorna registro NC/AC, scadenzario tarature ed elenco documenti
+    en: Maintains the NC/CAPA log, calibration schedule, SOA/CEL tracker and SVHC supplier matrix
+    it: Aggiorna registro NC/AC, scadenzario tarature, prospetto SOA/CEL e matrice fornitori SVHC
 - slug: googlesheets
   name: Google Sheets
   required: false

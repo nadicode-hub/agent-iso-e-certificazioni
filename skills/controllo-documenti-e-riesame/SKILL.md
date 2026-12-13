@@ -5,7 +5,7 @@ license: Proprietary
 metadata:
   hermes:
     tags: [Documenti, Revisioni, Riesame della Direzione, ISO, Miglioramento continuo]
-    related_skills: [preparazione-audit, gestione-nc-e-capa, onboarding-iso-certificazioni, scadenze-certificati-e-tarature]
+    related_skills: [auto-rilevamento-certificazioni, riferimento-norme-e-certificazioni-italia, conformita-prodotto-e-normativa, preparazione-audit, gestione-nc-e-capa, scadenze-certificati-e-tarature]
 ---
 
 # Controllo documentale e Riesame della Direzione
@@ -15,7 +15,7 @@ che continuano a girare in reparto e il Riesame della Direzione compilato di
 fretta con frasi generiche. Questa skill tiene entrambi puliti e verificabili.
 
 Prima di iniziare, leggi dalla Conoscenza viva del Brain
-(`company_brain_knowledge` via `tool_call`) le norme effettivamente in
+(`company_brain_knowledge` diretto) le norme effettivamente in
 perimetro, i proprietari di processo e le policy documentali, e controlla le
 eventuali **Skill aziendali** sulle convenzioni di codifica e archiviazione di
 questa azienda.
@@ -86,24 +86,6 @@ risorse/budget e data di completamento:
 Segna sempre `[DATO DA CONFERMARE CON LA DIREZIONE]` per qualunque punto su cui
 non hai evidenza documentata: la direzione rivede, integra e firma il verbale
 definitivo. Dopo l'approvazione, salva le decisioni principali come pagine
-`decision` nel Brain (`company_brain_write` con `owner` esplicito, chiedendo
-conferma tramite `company_brain_knowledge` `confirm` o Conoscenza viva).
-
-## Velocità di revisione (miglioramenti osservati)
-
-Durante la revisione mensile, nella preparazione del Riesame o su richiesta,
-rivedi `iso/miglioramenti-osservati.md` e verifica le pagine `decision` già
-presenti nel Brain (`company_brain_knowledge` via `tool_call`) per non
-riproporre temi già respinti o rinviati senza fatti nuovi:
-
-1. Seleziona le **1-3 proposte più concrete** supportate ciascuna da almeno
-   **2 episodi reali datati** (es. moduli obsoleti riapparsi in reparto,
-   tarature prenotate tardi, chiusure NC prive di prova di efficacia).
-   Etichetta sempre i suggerimenti come *riferimento di buona pratica*.
-2. Presentale al responsabile di processo con date degli episodi, modifica
-   proposta e beneficio atteso.
-3. Se approvata: aggiorna la pagina `process` o `policy` condivisa nel Brain
-   (con `owner` esplicito e conferma esplicita) e registra una pagina
-   `decision` condivisa.
-4. Se rifiutata o rinviata: registra una pagina `decision` nel Brain con data e
-   motivo così nessun agente torna a insistere senza nuovi fatti.
+`decision` nel Brain (`company_brain_write` via `tool_call`, con `owner`
+esplicito) e aggiorna eventuali convenzioni documentali aziendali nelle
+**Skill aziendali** (`save_company_skill` via `tool_call`).

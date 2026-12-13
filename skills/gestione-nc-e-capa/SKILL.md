@@ -5,7 +5,7 @@ license: Proprietary
 metadata:
   hermes:
     tags: [Non Conformità, CAPA, Cause Radice, 5 Perché, Qualità, ISO]
-    related_skills: [preparazione-audit, controllo-documenti-e-riesame, onboarding-iso-certificazioni]
+    related_skills: [auto-rilevamento-certificazioni, riferimento-norme-e-certificazioni-italia, conformita-prodotto-e-normativa, preparazione-audit, controllo-documenti-e-riesame]
 ---
 
 # Gestione Non Conformità (NC) e Azioni Correttive (CAPA)
@@ -14,8 +14,7 @@ Una Non Conformità gestita bene impedisce che il problema torni. Una NC chiusa
 con "richiamato l'operatore" o senza verifica di efficacia è un rilievo sicuro
 al prossimo audit dell'ente certificatore.
 
-Prima di classificare una NC, consulta la Conoscenza viva del Brain
-(`company_brain_knowledge` via `tool_call`) per allinearti alle norme
+Prima di classificare una NC, consulta la Conoscenza viva del Brain (`company_brain_knowledge` diretto) per allinearti alle norme
 realmente attive in azienda, ai responsabili di processo e all'eventuale
 registro aziendale condiviso (altrimenti aggiorna `iso/registro-nc.md`).
 
@@ -76,7 +75,4 @@ ripresentato (es. zero scarti sullo stesso difetto nei lotti successivi, audit
 di follow-up positivo, esito ispezione conforme). Se il problema ricompare,
 riapri l'analisi cause radice.
 
-Se osservi NC che si ripetono per la stessa lacuna di processo senza un
-controllo strutturale a monte, annota in silenzio l'episodio datato in
-`iso/miglioramenti-osservati.md` (etichettato come *riferimento di buona
-pratica*) per la revisione periodica.
+Quando un'azione correttiva diventa un nuovo controllo permanente di processo, aggiorna la pagina `process` o `policy` condivisa nel Brain dopo conferma del responsabile (e le eventuali meccaniche tecniche nelle **Skill aziendali**).

@@ -2,10 +2,12 @@
   "jobs": [
     {
       "id": "1a9e3b50c401",
-      "name": "Non conformità e azioni correttive aperte",
-      "prompt": "Parti dalla mappa del contesto aziendale e dalla Conoscenza viva del Brain per recuperare norme attive e responsabili di processo. Controlla il registro delle Non Conformità (interne, fornitori, clienti) e delle Azioni Correttive aperte in iso/ e nelle fonti collegate. Elenca le NC senza analisi causa radice, le azioni scadute o in scadenza entro 14 giorni e quelle in attesa di verifica di efficacia con evidenza oggettiva. Annota in silenzio eventuali attriti ricorrenti in iso/miglioramenti-osservati.md. Proponi i solleciti interni da inviare ai responsabili di processo.",
+      "name": "Controllo NC, CAPA e conformità prodotto aperte",
+      "prompt": "Rileva in autonomia Brain, Conoscenza viva, App collegate e registri operativi (`iso/registro-nc.md` o archivio aziendale). Controlla le Non Conformità aperte, le azioni correttive in scadenza nei prossimi 14 giorni, i reclami cliente con richiesta di conformità/certificati (es. REACH/SVHC, EN 10204) e le verifiche di efficacia pendenti. Se non ci sono scadenze o urgenze reali, resta silenzioso (`[SILENT]`); altrimenti segnala priorità, responsabile e evidenza mancante.",
       "skills": [
-        "gestione-nc-e-capa"
+        "auto-rilevamento-certificazioni",
+        "gestione-nc-e-capa",
+        "conformita-prodotto-e-normativa"
       ],
       "skill": "gestione-nc-e-capa",
       "model": null,
@@ -19,20 +21,20 @@
       "context_from": null,
       "schedule": {
         "kind": "cron",
-        "expr": "0 9 * * 1",
-        "display": "0 9 * * 1"
+        "expr": "0 9 * * 2",
+        "display": "0 9 * * 2"
       },
-      "schedule_display": "0 9 * * 1",
+      "schedule_display": "0 9 * * 2",
       "repeat": {
         "times": null,
         "completed": 0
       },
-      "enabled": true,
-      "state": "scheduled",
+      "enabled": false,
+      "state": "paused",
       "paused_at": null,
       "paused_reason": null,
-      "created_at": "2026-12-01T09:00:00.000000+01:00",
-      "next_run_at": "2026-12-07T09:00:00+01:00",
+      "created_at": "2026-12-13T09:00:00.000000+01:00",
+      "next_run_at": null,
       "last_run_at": null,
       "last_status": null,
       "last_error": null,
@@ -47,11 +49,12 @@
     },
     {
       "id": "2b8f4c61d502",
-      "name": "Scadenze certificati, tarature e verifiche (60 giorni)",
-      "prompt": "Parti dalla mappa del contesto aziendale e dalla Conoscenza viva del Brain per verificare il perimetro delle certificazioni attive e le soglie di preavviso. Esegui lo script scripts/scadenzario_iso.py sullo scadenzario in iso/scadenzario.csv (dopo aver verificato eventuali nuovi certificati o rapporti di taratura nelle fonti collegate). Segnala tutto ciò che è scaduto, rosso (<= 30 giorni) o giallo (<= 60 giorni): certificati in perimetro, visite di sorveglianza, tarature strumenti di misura, verifiche periodiche attrezzature e formazione obbligatoria D.Lgs. 81/08, indicando cosa prenotare subito. In chiusura, rivedi iso/miglioramenti-osservati.md: se ci sono 1-3 proposte concrete supportate da almeno 2 episodi reali datati, presentale al responsabile di processo per approvazione o rinvio da registrare nel Brain.",
+      "name": "Scadenze certificati, SOA, tarature, patentini e aggiornamenti normativi (60 giorni)",
+      "prompt": "Rileva in autonomia il perimetro certificazioni nella Conoscenza viva e nei documenti del Brain. Esegui `scripts/scadenzario_iso.py` su `iso/scadenzario.csv` (se presente) segnalando voci scadute, rosse (<= 30 giorni) e gialle (<= 60 giorni): certificati ISO/SA8000/UNI PdR 125, verifiche triennali e rinnovi SOA, tarature strumenti, patentini saldatori/F-GAS, verifiche periodiche attrezzature, formazione D.Lgs. 81/08 e dichiarazioni REACH/SVHC fornitori. Verifica inoltre online eventuali aggiornamenti recenti su ECHA SVHC Candidate List o norme applicabili al settore dell'azienda. Se tutto è verde e senza novità rilevanti, sintetizza in 3 righe pulite.",
       "skills": [
+        "auto-rilevamento-certificazioni",
         "scadenze-certificati-e-tarature",
-        "controllo-documenti-e-riesame"
+        "conformita-prodotto-e-normativa"
       ],
       "skill": "scadenze-certificati-e-tarature",
       "model": null,
@@ -73,12 +76,12 @@
         "times": null,
         "completed": 0
       },
-      "enabled": true,
-      "state": "scheduled",
+      "enabled": false,
+      "state": "paused",
       "paused_at": null,
       "paused_reason": null,
-      "created_at": "2026-12-01T09:00:00.000000+01:00",
-      "next_run_at": "2027-01-01T09:00:00+01:00",
+      "created_at": "2026-12-13T09:00:00.000000+01:00",
+      "next_run_at": null,
       "last_run_at": null,
       "last_status": null,
       "last_error": null,
@@ -93,9 +96,10 @@
     },
     {
       "id": "3c7d5e72f603",
-      "name": "Stato preparazione prossimo audit",
-      "prompt": "Parti dalla mappa del contesto aziendale e dalla Conoscenza viva del Brain per verificare le norme attive e la data del prossimo audit interno, di sorveglianza o di rinnovo. Controlla lo stato di preparazione: rilievi dell'audit precedente chiusi con evidenza, Riesame della Direzione aggiornato, documenti controllati senza revisioni obsolete in giro, campionamento evidenze per clausola pronto. Se non ci sono audit nei prossimi 60 giorni, fai un breve riepilogo dello stato del sistema in cinque righe.",
+      "name": "Stato preparazione prossimo audit e riesame",
+      "prompt": "Rileva in autonomia nella Conoscenza viva e nel Brain le norme attive e la data del prossimo audit interno, di sorveglianza, di rinnovo o verifica SOA/UNI PdR 125. Se un audit è entro 60 giorni, verifica rilievi precedenti chiusi con evidenza, Riesame della Direzione, revisioni documentali e campionamento evidenze per clausola; se non ci sono audit imminenti, resta silenzioso (`[SILENT]`).",
       "skills": [
+        "auto-rilevamento-certificazioni",
         "preparazione-audit",
         "controllo-documenti-e-riesame"
       ],
@@ -119,12 +123,12 @@
         "times": null,
         "completed": 0
       },
-      "enabled": true,
-      "state": "scheduled",
+      "enabled": false,
+      "state": "paused",
       "paused_at": null,
       "paused_reason": null,
-      "created_at": "2026-12-01T09:00:00.000000+01:00",
-      "next_run_at": "2026-12-03T09:00:00+01:00",
+      "created_at": "2026-12-13T09:00:00.000000+01:00",
+      "next_run_at": null,
       "last_run_at": null,
       "last_status": null,
       "last_error": null,
@@ -138,5 +142,5 @@
       "workdir": null
     }
   ],
-  "updated_at": "2026-12-02T09:00:00.000000+01:00"
+  "updated_at": "2026-12-13T23:45:00+01:00"
 }
