@@ -1,5 +1,5 @@
 name: iso-e-certificazioni
-version: "2.0.0"
+version: "2.0.1"
 description: 'Quality, HSE, certifications and product compliance manager for an Italian SME: zero-ceremony auto-discovery and self-adaptation, full Italian/EU management systems (ISO 9001/14001/45001/37001/39001/50001/30415/27001, SA8000, UNI/PdR 125, MOG 231), technical qualifications (SOA/CEL, F-GAS, ISO 3834, EN 1090), live-verified REACH/SVHC/SCIP/RoHS/CE/EN 10204 compliance, NC/CAPA, audit readiness, and deterministic deadline tracking.'
 author: nadicode
 license: Proprietary
